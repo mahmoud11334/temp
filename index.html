@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>الي هيجي عسكه هيقعد عدكه</title>
+
+  <style>
+    :root{
+      --bg: #0b0d12;
+      --card: rgba(255,255,255,0.06);
+      --text: #e8ecff;
+      --muted: rgba(232,236,255,0.65);
+      --border: rgba(255,255,255,0.10);
+      --shadow: 0 20px 70px rgba(0,0,0,0.65);
+      --accent: #6a7cff;
+      --good: #3cff9c;
+      --bad: #ff4d4d;
+      --blur: blur(18px);
+    }
+
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body{
+      background: radial-gradient(circle at 20% 20%, rgba(106,124,255,0.18), transparent 60%),
+                  radial-gradient(circle at 80% 30%, rgba(180,92,255,0.14), transparent 60%),
+                  radial-gradient(circle at 50% 90%, rgba(60,255,156,0.08), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 50px;
+      overflow-x: hidden;
+    }
+
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(10, 12, 18, 0.75);
+      backdrop-filter: var(--blur);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 16px;
+    }
+
+    .top-title{
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .top-title h1{
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: rgba(232,236,255,0.95);
+    }
+
+    .top-title h1 span{
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    main{
+      max-width: 1100px;
+      margin: 22px auto;
+      padding: 0 16px;
+    }
+
+    .grid{
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .card{
+      background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 18px 60px rgba(0,0,0,0.55);
+      transition: 0.25s ease;
+      position: relative;
+    }
+
+    .card:hover{
+      transform: translateY(-6px);
+      border-color: rgba(106,124,255,0.25);
+    }
+
+    .img-box{
+      width: 100%;
+      height: 180px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .img-box img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+      transition: 0.25s ease;
+      filter: contrast(1.05) saturate(1.05);
+    }
+
+    .card:hover .img-box img{
+      transform: scale(1.12);
+    }
+
+    .img-overlay{
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.65), transparent 70%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 12px;
+      gap: 10px;
+    }
+
+    .tag{
+      font-size: 12px;
+      color: rgba(232,236,255,0.85);
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: var(--blur);
+    }
+
+    .download-btn{
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(0,0,0,0.35);
+      color: rgba(232,236,255,0.9);
+      transition: 0.2s ease;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .download-btn:hover{
+      border-color: rgba(106,124,255,0.35);
+      transform: scale(1.03);
+    }
+
+    .download-btn i{
+      font-style: normal;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .content{
+      padding: 14px 14px 16px;
+    }
+
+    .question{
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: rgba(232,236,255,0.92);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .status{
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(232,236,255,0.55);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .actions{
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn{
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.05);
+      color: rgba(232,236,255,0.9);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 900;
+      transition: 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .btn i{
+      font-style: normal;
+      font-weight: 900;
+    }
+
+    .btn:hover{
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,0.18);
+    }
+
+    .btn.good:hover{
+      border-color: rgba(60,255,156,0.35);
+    }
+
+    .btn.bad:hover{
+      border-color: rgba(255,77,77,0.35);
+    }
+
+    .btn.good i{
+      color: var(--good);
+    }
+
+    .btn.bad i{
+      color: var(--bad);
+    }
+
+    .viewer{
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .viewer.active{
+      display: flex;
+    }
+
+    .viewer-box{
+      width: 100%;
+      max-width: 1000px;
+      height: min(650px, 88vh);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(15,18,28,0.75);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      position: relative;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .viewer-top{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .viewer-title{
+      font-size: 13px;
+      font-weight: 900;
+      color: rgba(232,236,255,0.85);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .viewer-title i{
+      font-style: normal;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .viewer-controls{
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .viewer-btn{
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      color: rgba(232,236,255,0.92);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 900;
+      transition: 0.2s ease;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      user-select: none;
+      text-decoration: none;
+    }
+
+    .viewer-btn:hover{
+      transform: translateY(-2px);
+      border-color: rgba(106,124,255,0.35);
+    }
+
+    .viewer-btn i{
+      font-style: normal;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .viewer-img-area{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      touch-action: pan-y;
+    }
+
+    .viewer-img-area img{
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transform: scale(1);
+      transition: 0.2s ease;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .viewer-bottom{
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .viewer-question{
+      font-weight: 900;
+      font-size: 14px;
+      color: rgba(232,236,255,0.92);
+    }
+
+    .viewer-actions{
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn{
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(0,0,0,0.55);
+      color: rgba(232,236,255,0.92);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s ease;
+      user-select: none;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-btn:hover{
+      transform: translateY(-50%) scale(1.05);
+      border-color: rgba(106,124,255,0.35);
+    }
+
+    .nav-left{
+      left: 14px;
+    }
+
+    .nav-right{
+      right: 14px;
+    }
+
+    .nav-btn i{
+      font-style: normal;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    @media(max-width: 600px){
+      .img-box{
+        height: 160px;
+      }
+      .viewer-box{
+        height: 92vh;
+      }
+      .nav-btn{
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="top-title">
+      <h1>برمج و صمم هذا الموقع بواسطه : <span>محمود</span></h1>
+    </div>
+  </header>
+
+  <main>
+    <div id="gallery" class="grid"></div>
+  </main>
+
+  <div id="viewer" class="viewer">
+    <div class="viewer-box">
+
+      <div class="viewer-top">
+        <div class="viewer-title">
+          <i>الصورة</i>
+          <span id="viewerName">---</span>
+          <span style="opacity:0.6;">|</span>
+          <span id="viewerCount" style="opacity:0.7;">0 / 0</span>
+        </div>
+
+        <div class="viewer-controls">
+          <button id="zoomInBtn" class="viewer-btn"><i>+</i> تكبير</button>
+          <button id="zoomOutBtn" class="viewer-btn"><i>-</i> تصغير</button>
+          <a id="viewerDownload" class="viewer-btn" download><i>⬇</i> تحميل</a>
+          <button id="closeViewerBtn" class="viewer-btn"><i>✖</i> اغلاق</button>
+        </div>
+      </div>
+
+      <div class="viewer-img-area" id="viewerImgArea">
+        <button id="prevBtn" class="nav-btn nav-left"><i>‹</i></button>
+        <img id="viewerImg" src="" alt="viewer" draggable="false"/>
+        <button id="nextBtn" class="nav-btn nav-right"><i>›</i></button>
+      </div>
+
+      <div class="viewer-bottom">
+        <div class="viewer-question">هي دي ؟</div>
+
+        <div class="viewer-actions">
+          <button id="viewerYesBtn" class="btn good"><i>✔</i> نعم</button>
+          <button id="viewerNoBtn" class="btn bad"><i>✖</i> لا</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const images = [
+	{ name: "اويلييي", src: "1.PNG" },
+	{ name: "جاست جيرل", src: "2.PNG" },
+	{ name: "يمحما", src: "3.PNG" },
+	{ name: "اوعدييي", src: "4.PNG" }, 
+	{ name: "مش هي دي عامه", src: "5.PNG" },
+	{ name: "ها؟", src: "6.jpg" },
+	{ name: "ها؟", src: "7.jpg" }, 
+	{ name: "ها؟", src: "8.jpg" },
+    ];
+
+    const gallery = document.getElementById("gallery");
+
+    const viewer = document.getElementById("viewer");
+    const viewerImg = document.getElementById("viewerImg");
+    const viewerName = document.getElementById("viewerName");
+    const viewerCount = document.getElementById("viewerCount");
+    const viewerDownload = document.getElementById("viewerDownload");
+
+    const closeViewerBtn = document.getElementById("closeViewerBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    const zoomInBtn = document.getElementById("zoomInBtn");
+    const zoomOutBtn = document.getElementById("zoomOutBtn");
+
+    const viewerYesBtn = document.getElementById("viewerYesBtn");
+    const viewerNoBtn = document.getElementById("viewerNoBtn");
+
+    let currentIndex = 0;
+    let zoom = 1;
+
+    function getSavedStatus(index){
+      return localStorage.getItem("img_status_" + index);
+    }
+
+    function saveStatus(index, value){
+      localStorage.setItem("img_status_" + index, value);
+    }
+
+    function setStatus(index, isYes){
+      const status = document.getElementById(`status-${index}`);
+      if(!status) return;
+
+      if(isYes){
+        status.textContent = "✔ تم التأكيد";
+        status.style.color = "rgba(60,255,156,0.95)";
+        status.style.borderColor = "rgba(60,255,156,0.25)";
+        saveStatus(index, "yes");
+      } else {
+        status.textContent = "✖ تم الرفض";
+        status.style.color = "rgba(255,77,77,0.95)";
+        status.style.borderColor = "rgba(255,77,77,0.25)";
+        saveStatus(index, "no");
+      }
+    }
+
+    function applySavedStatus(index){
+      const saved = getSavedStatus(index);
+      const status = document.getElementById(`status-${index}`);
+      if(!status) return;
+
+      if(saved === "yes"){
+        status.textContent = "✔ تم التأكيد";
+        status.style.color = "rgba(60,255,156,0.95)";
+        status.style.borderColor = "rgba(60,255,156,0.25)";
+      } else if(saved === "no"){
+        status.textContent = "✖ تم الرفض";
+        status.style.color = "rgba(255,77,77,0.95)";
+        status.style.borderColor = "rgba(255,77,77,0.25)";
+      } else {
+        status.textContent = "لم يتم الرد";
+        status.style.color = "rgba(232,236,255,0.55)";
+        status.style.borderColor = "rgba(255,255,255,0.07)";
+      }
+    }
+
+    function createCard(imgObj, index){
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const imgBox = document.createElement("div");
+      imgBox.className = "img-box";
+
+      const img = document.createElement("img");
+      img.src = imgObj.src;
+      img.alt = imgObj.name;
+
+      imgBox.appendChild(img);
+
+      const overlay = document.createElement("div");
+      overlay.className = "img-overlay";
+
+      const tag = document.createElement("div");
+      tag.className = "tag";
+      tag.textContent = imgObj.name;
+
+      const downBtn = document.createElement("a");
+      downBtn.className = "download-btn";
+      downBtn.innerHTML = "<i>⬇</i> تحميل";
+      downBtn.href = imgObj.src;
+      downBtn.download = imgObj.name;
+
+      overlay.appendChild(tag);
+      overlay.appendChild(downBtn);
+
+      imgBox.appendChild(overlay);
+
+      imgBox.addEventListener("click", () => openViewer(index));
+
+      const content = document.createElement("div");
+      content.className = "content";
+
+      const question = document.createElement("div");
+      question.className = "question";
+      question.innerHTML = `
+        <span>هي دي ؟</span>
+        <span class="status" id="status-${index}">لم يتم الرد</span>
+      `;
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const yesBtn = document.createElement("button");
+      yesBtn.className = "btn good";
+      yesBtn.innerHTML = "<i>✔</i> نعم";
+      yesBtn.onclick = () => setStatus(index, true);
+
+      const noBtn = document.createElement("button");
+      noBtn.className = "btn bad";
+      noBtn.innerHTML = "<i>✖</i> لا";
+      noBtn.onclick = () => setStatus(index, false);
+
+      actions.appendChild(yesBtn);
+      actions.appendChild(noBtn);
+
+      content.appendChild(question);
+      content.appendChild(actions);
+
+      card.appendChild(imgBox);
+      card.appendChild(content);
+
+      return card;
+    }
+
+    function renderGallery(){
+      gallery.innerHTML = "";
+      images.forEach((imgObj, index) => {
+        gallery.appendChild(createCard(imgObj, index));
+      });
+
+      images.forEach((_, index) => {
+        applySavedStatus(index);
+      });
+    }
+
+    function openViewer(index){
+      currentIndex = index;
+      zoom = 1;
+      updateViewer();
+      viewer.classList.add("active");
+    }
+
+    function closeViewer(){
+      viewer.classList.remove("active");
+      zoom = 1;
+      viewerImg.style.transform = `scale(1)`;
+    }
+
+    function updateViewer(){
+      const imgObj = images[currentIndex];
+      viewerImg.src = imgObj.src;
+      viewerName.textContent = imgObj.name;
+      viewerCount.textContent = `${currentIndex + 1} / ${images.length}`;
+      viewerDownload.href = imgObj.src;
+      viewerDownload.download = imgObj.name;
+      viewerImg.style.transform = `scale(${zoom})`;
+    }
+
+    function nextImage(){
+      currentIndex++;
+      if(currentIndex >= images.length) currentIndex = 0;
+      zoom = 1;
+      updateViewer();
+    }
+
+    function prevImage(){
+      currentIndex--;
+      if(currentIndex < 0) currentIndex = images.length - 1;
+      zoom = 1;
+      updateViewer();
+    }
+
+    closeViewerBtn.addEventListener("click", closeViewer);
+    nextBtn.addEventListener("click", nextImage);
+    prevBtn.addEventListener("click", prevImage);
+
+    zoomInBtn.addEventListener("click", () => {
+      zoom += 0.15;
+      if(zoom > 3) zoom = 3;
+      viewerImg.style.transform = `scale(${zoom})`;
+    });
+
+    zoomOutBtn.addEventListener("click", () => {
+      zoom -= 0.15;
+      if(zoom < 0.7) zoom = 0.7;
+      viewerImg.style.transform = `scale(${zoom})`;
+    });
+
+    viewerYesBtn.addEventListener("click", () => {
+      setStatus(currentIndex, true);
+      nextImage();
+    });
+
+    viewerNoBtn.addEventListener("click", () => {
+      setStatus(currentIndex, false);
+      nextImage();
+    });
+
+    viewer.addEventListener("click", (e) => {
+      if(e.target === viewer) closeViewer();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if(!viewer.classList.contains("active")) return;
+
+      if(e.key === "Escape") closeViewer();
+      if(e.key === "ArrowRight") prevImage();
+      if(e.key === "ArrowLeft") nextImage();
+    });
+
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    const viewerImgArea = document.getElementById("viewerImgArea");
+
+    viewerImgArea.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+
+    viewerImgArea.addEventListener("touchend", (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    });
+
+    function handleSwipe(){
+      const diff = touchStartX - touchEndX;
+      if(Math.abs(diff) < 60) return;
+
+      if(diff > 0){
+        nextImage();
+      } else {
+        prevImage();
+      }
+    }
+
+    renderGallery();
+  </script>
+
+</body>
+</html>
